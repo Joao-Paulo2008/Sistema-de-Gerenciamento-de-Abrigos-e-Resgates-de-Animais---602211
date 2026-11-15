@@ -1,4 +1,4 @@
-public abstract class Voluntario{
-
+public abstract class Voluntario extends Usuario{
+ p
 
 }
