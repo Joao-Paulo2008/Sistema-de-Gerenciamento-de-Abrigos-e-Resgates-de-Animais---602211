@@ -1,5 +1,8 @@
-```
+package modelo.usuario;
+
 import java.time.LocalDate;
+import java.util.Arrays;
+import javax.swing.JOptionPane;
 
 public abstract class Usuario {
     private static int proximoId = 1;
@@ -25,12 +28,13 @@ public abstract class Usuario {
     public int getId() {
         return id;
     }
-    public String getNome(){}
+    public String getNome() {
         return nome;
-    public String getEmail(){
+    }
+    public String getEmail() {
         return email;
     }
-    public String getTelefone(){
+    public String getTelefone() {
         return telefone;
     }
     public boolean isAtivo() {
@@ -40,30 +44,44 @@ public abstract class Usuario {
         return dataCadastro;
     }
 
-    public void setNome(String nome){
+    public void setNome(String nome) {
         this.nome = nome;
     }
-    public void setEmail(String email){
+    public void setEmail(String email) {
         this.email = email;
     }
-    public void setTelefone(String telefone){
+    public void setTelefone(String telefone) {
         this.telefone = telefone;
     }
-    public void ativar(){
+    public void ativar() {
         this.ativo = true;
     }
-    public void desativar(){
+    public void desativar() {
         this.ativo = false;
     }
 
-    public boolean autenticar(String tentativa){
+    public boolean autenticar(String tentativa) {
         return senha.equals(tentativa);
     }
 
-    public abstract void exibirMenu();
+
+    public abstract int exibirMenu();
     public abstract String getPerfil();
+
+    // Permissões: cada perfil responde de um jeito (polimorfismo)
     public abstract boolean podeAprovarAdocao();
     public abstract boolean podeAlterarDadosMedicos();
+    public abstract boolean podeGerenciarSistema();
 
-
+    /** Auxiliar para as filhas montarem o menu como lista suspensa. */
+    protected int mostrarMenu(String[] opcoes) {
+        Object escolhida = JOptionPane.showInputDialog(null,
+                "Olá, " + nome + "! Escolha uma opção:",
+                "Menu - " + getPerfil(),
+                JOptionPane.QUESTION_MESSAGE, null, opcoes, opcoes[0]);
+        if (escolhida == null) {
+            return -1;
+        }
+        return Arrays.asList(opcoes).indexOf(escolhida);
+    }
 }
