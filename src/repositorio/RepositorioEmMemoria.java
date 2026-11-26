@@ -1,32 +1,36 @@
-package relatorio;
+package repositorio;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
-import modelo.animal.Animal;
-import modelo.animal.EstadoSaude;
+import java.util.Map;
+import java.util.function.Function;
 
-public class RelatorioTratamento implements Relatorio {
-    private final List<Animal> animais;
+public class RepositorioEmMemoria<T> implements Repositorio<T> {
+    private final Map<Integer, T> itens = new LinkedHashMap<>();
+    private final Function<T, Integer> extratorId;
 
-    public RelatorioTratamento(List<Animal> animais) {
-        this.animais = animais;
+    public RepositorioEmMemoria(Function<T, Integer> extratorId) {
+        this.extratorId = extratorId;
     }
 
     @Override
-    public String getTitulo() {
-        return "Animais em tratamento";
+    public void salvar(T item) {
+        itens.put(extratorId.apply(item), item);
     }
 
     @Override
-    public String gerar() {
-        StringBuilder lista = new StringBuilder();
-        int total = 0;
-        for (Animal a : animais) {
-            if (a.getEstadoSaude() != EstadoSaude.saudavel) {
-                total++;
-                lista.append("  ").append(a).append("\n");
-            }
-        }
-        return "Animais em tratamento: " + total + "\n\n"
-                + (total == 0 ? "  (nenhum animal em tratamento)" : lista.toString());
+    public T buscarPorId(int id) {
+        return itens.get(id);
+    }
+
+    @Override
+    public List<T> listarTodos() {
+        return new ArrayList<>(itens.values());
+    }
+
+    @Override
+    public boolean remover(int id) {
+        return itens.remove(id) != null;
     }
 }

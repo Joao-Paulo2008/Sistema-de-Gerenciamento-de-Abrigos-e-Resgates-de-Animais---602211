@@ -1,5 +1,10 @@
 
+package modelo.atividade;
+
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
+import modelo.usuario.Voluntario;
 public abstract class Atividade{
     private static int proximoId = 1;
 
